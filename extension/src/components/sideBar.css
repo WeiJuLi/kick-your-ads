@@ -5,52 +5,70 @@
   src: url('/fonts/DelaGothicOne-Regular.ttf') format('truetype');
 }
 
+#gmail-cleaner-sidebar .kickyouads-container,
 .kickyouads-container {
   display: flex;
   flex-direction: column;
-  width: 320px;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background-color: #FFFFFF;
-  margin: 20px;
-  /* border: 2px solid rgba(255, 153, 253, 0.34); */
+  overflow: hidden;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.kickyouads-header {
+#gmail-cleaner-sidebar .kickyouads-header,
+.kickyouads-container .kickyouads-header {
   display: flex;
-  margin: 0;
+  margin: 0 0 24px 0;
   align-items: center;
   justify-content: space-between;
+  padding: 0;
 }
 
-.logo-title {
+#gmail-cleaner-sidebar .logo-title,
+.kickyouads-container .logo-title {
   display: flex;
   margin: 0;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.logo img{
+#gmail-cleaner-sidebar .logo img,
+.kickyouads-container .logo img {
   margin: 0;
   width: 35px;
   height: auto;
   border-radius: 5px;
 }
 
-.title {
+#gmail-cleaner-sidebar .title,
+.kickyouads-container .title {
   font-family: 'Dela Gothic One', sans-serif;
   font-size: 15px;
-}
-
-.settings-close-btn {
   margin: 0;
 }
 
-.settings-btn,
-.close-btn {
+#gmail-cleaner-sidebar .settings-close-btn,
+.kickyouads-container .settings-close-btn {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#gmail-cleaner-sidebar .settings-btn,
+#gmail-cleaner-sidebar .close-btn,
+.kickyouads-container .settings-btn,
+.kickyouads-container .close-btn {
   background: none;
   border: none;
   font-size: 20px;
   cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 
@@ -68,49 +86,145 @@
   font-size: 14px;
 }
 
+#gmail-cleaner-sidebar .tab-switch,
+.kickyouads-container .tab-switch {
+  position: relative;
+  display: flex;
+  justify-content: space-evenly;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 24px 0;
+  padding: 0;
+  background: #F6F2F3;
+  border-radius: 52px;
+}
 
+#gmail-cleaner-sidebar .tab,
+.kickyouads-container .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  height: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #3e3e3e;
+  border-radius: 52px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  z-index: 1;
+}
 
-.tab-content {
-  height: 500px;
-  /* border: 2px solid rgba(255, 153, 253, 0.34); */
+#gmail-cleaner-sidebar .tab-label,
+.kickyouads-container .tab-label {
+  display: inline-block;
+}
+
+#gmail-cleaner-sidebar .tab-slider,
+.kickyouads-container .tab-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 40px;
+  border-radius: 52px;
+  background: #fbcbec;
+  box-shadow: 0 2px 12px 4px rgba(255, 153, 253, 0.34);
+  transition: transform 0.3s ease;
+  z-index: 0;
+}
+
+/* Move slider to right side for AI Scam Detector tab */
+#gmail-cleaner-sidebar .tab-slider.ai-scam-detector,
+.kickyouads-container .tab-slider.ai-scam-detector {
+  transform: translateX(100%);
+}
+
+#gmail-cleaner-sidebar .tab-content,
+.kickyouads-container .tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
 }
 
 /* SubscriptionItem.css */
 
-.subscription-item {
+#gmail-cleaner-sidebar .subscription-item,
+.kickyouads-container .subscription-item {
   display: flex;
   align-items: center;
   background: #fff;
   border-radius: 15px;
-  padding: 12px;
-  margin: 10px 0;
+  padding: 16px;
+  margin: 0 0 12px 0;
   box-shadow: 0px 2px 4px 0px rgba(66, 66, 66, 0.1);
+  gap: 16px;
 }
 
-.sender-icon img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  object-fit: cover;
-  margin-right: 12px;
+#gmail-cleaner-sidebar .sender-number,
+.kickyouads-container .sender-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #ff9ffd;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+  flex-shrink: 0;
 }
 
-.sender-info {
+#gmail-cleaner-sidebar .sender-info,
+.kickyouads-container .sender-info {
   flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.sender-name {
+#gmail-cleaner-sidebar .sender-name,
+.kickyouads-container .sender-name {
   font-weight: bold;
   font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.4;
 }
 
-.sender-email {
-  font-size: 14px;
+#gmail-cleaner-sidebar .sender-email,
+.kickyouads-container .sender-email {
+  font-size: 13px;
   color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.4;
 }
 
-.email-count {
+#gmail-cleaner-sidebar .email-count,
+.kickyouads-container .email-count {
   font-weight: 600;
-  font-size: 14px;
-  margin-right: 12px;
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+  line-height: 1.4;
+}
+
+#gmail-cleaner-sidebar .subscription-item input[type="checkbox"],
+.kickyouads-container .subscription-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
 }

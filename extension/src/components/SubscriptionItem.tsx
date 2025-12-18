@@ -4,24 +4,37 @@ import './sideBar.css';
 type Props = {
   brand: string;
   email: string;
-  count: number;
-  logoUrl: string;
+  logoUrl?: string;
   checked: boolean;
   onToggle: () => void;
+  index: number;
+  count?: number;
 };
 
-const SubscriptionItem: React.FC<Props> = ({ brand, email, count, logoUrl, checked, onToggle }) => {
+const SubscriptionItem: React.FC<Props> = ({ brand, email, checked, onToggle, index, count }) => {
   return (
     <div className="subscription-item">
-      <div className="sender-icon">
-        <img src={logoUrl} alt={brand} />
+      <div className="sender-number">
+        {index + 1}
       </div>
       <div className="sender-info">
-        <div className="sender-name">{brand}</div>
-        <div className="sender-email">{email}</div>
+        <div className="sender-name" title={brand}>{brand}</div>
+        <div className="sender-email" title={email}>{email}</div>
+        {count !== undefined && (
+          <div className="email-count">{count} emails</div>
+        )}
       </div>
-      <div className="email-count">{count}</div>
-      <input type="checkbox" checked={checked} onChange={onToggle} />
+      <input 
+        type="checkbox" 
+        checked={checked} 
+        onChange={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      />
     </div>
   );
 };

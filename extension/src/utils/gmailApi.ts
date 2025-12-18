@@ -244,6 +244,15 @@ class GmailApiService {
       body
     });
 
+    // If makeApiRequest returns successfully (even with undefined/empty response), treat as success
+    // Empty response from batchModify is normal and indicates success
+    if (result.success !== false) {
+      return {
+        success: true,
+        error: undefined
+      };
+    }
+
     return {
       success: result.success,
       error: result.error
@@ -478,9 +487,41 @@ class GmailApiService {
         throw response;
       }
 
-      // 解析回應
-      const data = await response.json();
-      return data as T;
+      // Check if response has content
+      const contentType = response.headers.get('content-type');
+      const contentLength = response.headers.get('content-length');
+      
+      // If response is empty or has no content, treat as success (Gmail API sometimes returns empty response)
+      if (contentLength === '0' || !contentType?.includes('application/json')) {
+        // Try to read content to confirm if it's empty
+        const text = await response.text();
+        if (!text || text.trim() === '') {
+          // Empty response treated as success (for batchModify operations)
+          return undefined as T;
+        }
+        // If there's content but not JSON, try to parse
+        try {
+          return JSON.parse(text) as T;
+        } catch {
+          // If parsing fails, return undefined (treated as success)
+          return undefined as T;
+        }
+      }
+
+      // Parse JSON response
+      try {
+        const text = await response.text();
+        if (!text || text.trim() === '') {
+          // Empty JSON response treated as success
+          return undefined as T;
+        }
+        const data = JSON.parse(text);
+        return data as T;
+      } catch (error) {
+        // If JSON parsing fails but HTTP status is successful, treat as success
+        console.warn('Failed to parse JSON response, but status is OK. Treating as success.');
+        return undefined as T;
+      }
 
     }, config.retryConfig);
   }

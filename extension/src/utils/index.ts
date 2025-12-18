@@ -11,6 +11,9 @@ export { ErrorType } from './apiErrorHandler';
 
 export { gmailApi } from './gmailApi';
 
+export { subscriptionManager } from './subscriptionManager';
+export type { UnsubscribedAddress } from './subscriptionManager';
+
 // 整合測試與驗證工具
 import { tokenManager } from './tokenManager';
 import { gmailApi } from './gmailApi';

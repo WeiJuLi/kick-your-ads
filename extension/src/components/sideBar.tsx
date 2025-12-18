@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./sideBar.css";
 import SubscriptionsPanel from "./SubscriptionsPanel";
+import AIScamDetectorPanel from "./AIScamDetectorPanel";
 
 // This is a reusable function to load your Custom Font
 // UI language: English only. Update copy below if localization is added later.
@@ -44,6 +45,11 @@ export function loadCustomFont(
 const Sidebar: React.FC = () => {
   // Login state derived from storage keys used by tokenManager/background
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // Tab state: 'subscriptions' | 'ai-scam-detector'
+  const [activeTab, setActiveTab] = useState<"subscriptions" | "ai-scam-detector">(
+    "subscriptions"
+  );
 
 
   useEffect(() => {
@@ -138,9 +144,27 @@ const Sidebar: React.FC = () => {
         </div>
       ) : (
         <>
-          {/* Content */}
+          {/* Tab Switch */}
+          <div className="tab-switch">
+            <div className={`tab-slider ${activeTab === "ai-scam-detector" ? "ai-scam-detector" : ""}`}></div>
+            <div
+              className={`tab ${activeTab === "subscriptions" ? "active" : ""}`}
+              onClick={() => setActiveTab("subscriptions")}
+            >
+              <span className="tab-label">Subscriptions</span>
+            </div>
+            <div
+              className={`tab ${activeTab === "ai-scam-detector" ? "active" : ""}`}
+              onClick={() => setActiveTab("ai-scam-detector")}
+            >
+              <span className="tab-label">AI Scam Detector</span>
+            </div>
+          </div>
+
+          {/* Tab Content */}
           <div className="tab-content">
-            <SubscriptionsPanel />
+            {activeTab === "subscriptions" && <SubscriptionsPanel />}
+            {activeTab === "ai-scam-detector" && <AIScamDetectorPanel />}
           </div>
         </>
       )}
